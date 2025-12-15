@@ -1,5 +1,5 @@
 function getSession(key){
-    return axios.post("http://localhost:10081/getSessionServlet",{
+    return axios.post("getSessionServlet",{
         key:key,
     }).then(response=>{
         return response.data.value;
