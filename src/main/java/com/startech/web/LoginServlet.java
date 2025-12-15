@@ -1,22 +1,24 @@
 package com.startech.web;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.startech.pojo.User;
 import com.startech.service.UserService;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.*;
+import lombok.RequiredArgsConstructor;
+//import jakarta.servlet.ServletException;
+//import jakarta.servlet.annotation.WebServlet;
+//import jakarta.servlet.http.*;
 
-//import javax.servlet.ServletException;
-//import javax.servlet.annotation.WebServlet;
-//import javax.servlet.http.*;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
 import java.io.IOException;
 import java.util.Objects;
 
 @WebServlet("/loginServlet")
+@RequiredArgsConstructor
 public class LoginServlet extends HttpServlet {
-    private final UserService userService = new UserService();
+    private final UserService userService;
     private JSONObject responseJson;
     private HttpSession session;
 

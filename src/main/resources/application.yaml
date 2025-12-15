@@ -1,0 +1,37 @@
+spring:
+  profiles:
+    active: ${SPRING_PROFILES:dev}
+
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      # 单个文件大小
+      max-file-size: 30MB
+      # 设置总上传的文件大小
+      max-request-size: 30MB
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${rc.db.host}:3306/server_data?useSSL=${rc.db.use-ssl}&useServerPrepStmts=true&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: ${rc.db.password}
+
+server:
+  port: 10081
+
+
+mybatis-plus:
+  type-aliases-package: com.startech.pojo
+  mapper-locations: classpath:mapper/*.xml
+  # MyBatis 配置
+  configuration:
+    map-underscore-to-camel-case: true  # 下划线转驼峰
+    cache-enabled: false                # 关闭二级缓存
+
+aliyun:
+  oss:
+    endpoint: https://oss-cn-guangzhou.aliyuncs.com
+    bucketName: scnu-recruitment-admin
+
+

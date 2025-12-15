@@ -1,0 +1,5 @@
+rc:
+  db:
+    host: localhost
+    password: ${MYSQL_PASSWORD}
+    use-ssl: true

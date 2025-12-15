@@ -1,0 +1,5 @@
+rc:
+  db:
+    host: 8.138.120.125 # 修改为你自己的虚拟机IP地址
+    password: ${MYSQL_PASSWORD}
+    use-ssl: false
