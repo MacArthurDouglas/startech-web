@@ -14,9 +14,15 @@
         <h1 id="loginMsg">登录</h1>
         <div id="msg">{{log_msg}}</div>
 
-        <p>用户名:<input id="username" type="text" v-model="username"></p>
+        <p>
+            <label for="username">用户名:</label>
+            <input id="username" type="text" v-model="username">
+        </p>
 
-        <p>密码:<input id="password" type="password" v-model='password'></p>
+        <p>
+            <label for="password">密码:</label>
+            <input id="password" type="password" v-model='password'>
+        </p>
         <p>记住密码:<input id="remember" type="checkbox" v-model="remember"></p>
         <div id="subDiv">
             <input type="button" class="button" value="登录" @click="onSubmit()">
@@ -25,54 +31,59 @@
         </div>
     </form>
 </div>
+<footer id="footer">
+    <a href="https://beian.miit.gov.cn/" target="_blank">
+        粤ICP备2025410714号-1
+    </a>
+</footer>
+
 <script src="./js/vue.js"></script>
 <script src="./js/axios-0.18.0.js"></script>
 <script src="./js/GetSession.js"></script>
 <script>
     new Vue({
-        el:"#loginDiv",
-        data(){
-            return{
+        el: "#loginDiv",
+        data() {
+            return {
                 username: "",
                 password: "",
                 checkCode: "",
-                remember:false,
-                log_msg:"",
+                remember: false,
+                log_msg: "",
 
             }
         },
-        mounted(){
-            let params=new URLSearchParams(window.location.search);
-            let reg_msg=params.get("reg_msg");
+        mounted() {
+            let params = new URLSearchParams(window.location.search);
+            let reg_msg = params.get("reg_msg");
 
-            if(reg_msg==="success"){
+            if (reg_msg === "success") {
                 console.log("yes");
-                this.log_msg="注册成功，请立即登录";
+                this.log_msg = "注册成功，请立即登录";
             }
         },
-        methods:{
+        methods: {
             onSubmit() {
-                this.log_msg="";
-                var _this=this;
+                this.log_msg = "";
+                var _this = this;
                 axios.post('loginServlet', {
                     username: _this.username,
                     password: _this.password,
                     remember: _this.remember,
                 }).then(
-                    response=> {
+                    response => {
                         if (response.data.success === "true") {
                             alert("登录成功");
-                            window.location="index.html";
+                            window.location = "index.html";
                             return;
                         }
-                        if(response.data.err_msg === "loginFailed") {
-                            this.log_msg="用户名或密码不正确";
+                        if (response.data.err_msg === "loginFailed") {
+                            this.log_msg = "用户名或密码不正确";
                         }
-
 
 
                     }
-                ).catch(error=>{
+                ).catch(error => {
                     console.error(error);
                     alert('发生错误，请稍后再试');
                 })

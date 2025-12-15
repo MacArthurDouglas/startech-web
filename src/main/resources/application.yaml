@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: startech-web
   profiles:
     active: ${SPRING_PROFILES:dev}
 
