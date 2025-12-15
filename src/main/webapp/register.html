@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>欢迎注册</title>
+    <link href="css/register.css" rel="stylesheet">
+    <link rel="icon" href="./imgs/favicon.ico">
+</head>
+<body>
+
+<div class="form-div" id="app">
+    <div class="reg-content">
+        <h1>欢迎注册</h1>
+        <span>已有帐号？</span> <a href="login.html">登录</a>
+    </div>
+
+    <form id="reg-form" action="#" method="get">
+
+        <table>
+
+            <tr>
+                <td>用户名</td>
+                <td class="inputs">
+                    <input name="username" type="text" id="username" v-model="username">
+                    <br>
+                    <span id="username_err" class="err_msg" v-show="usernameErrDisplay">用户名不太受欢迎</span>
+                </td>
+
+            </tr>
+
+            <tr>
+                <td>密码</td>
+                <td class="inputs">
+                    <input name="password" type="password" id="password" v-model="password">
+                    <br>
+                    <span id="password_err" class="err_msg" v-show="passwordErrDisplay">密码格式有误</span>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td>验证码</td>
+                <td class="inputs">
+                    <input name="checkCode" type="text" id="checkCode" v-model="checkCode">
+                    <img id="checkCodeImg" src="checkCodeServlet" @click="changeCheckCode">
+                    <a href="#" id="changeImg" @click="changeCheckCode">看不清？</a>
+                    <br>
+                    <span id="checkCode_err" class="err_msg" v-show="checkCodeErrDisplay">验证码错误</span>
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="buttons">
+            <input value="注 册" type="button" id="reg_btn" @click="onSubmit">
+        </div>
+        <br class="clear">
+    </form>
+
+</div>
+
+<script src="js/axios-0.18.0.js"></script>
+<script src="js/vue.js"></script>
+<script>
+
+    new Vue({
+        el:'#app',
+        data(){
+            return{
+                username: "",
+                password: "",
+                checkCode: "",
+                flag:1,
+                usernameErrDisplay:false,
+                passwordErrDisplay:false,
+                checkCodeErrDisplay:false,
+            }
+        },
+        methods:{
+            onSubmit() {
+                var _this=this;
+                let usernameErr = document.getElementById("username_err");
+                let passwordErr = document.getElementById("password_err");
+                let checkCodeErr = document.getElementById("checkCode_err");
+                this.usernameErrDisplay=false;
+                this.passwordErrDisplay=false;
+                this.checkCodeErrDisplay=false;
+                axios.post('registerServlet', {
+
+                    username: _this.username,
+                    password: _this.password,
+                    checkCode: _this.checkCode,
+
+
+                }).then(
+                    response=> {
+                        if (response.data.success === "true") {
+                            alert("注册成功，点击确认跳转到登录页面");
+                            window.location="login.html"+"?reg_msg=success";
+                            return;
+                        }
+                        if(response.data.err_msg=="usernameExist") {
+                            usernameErr.innerText="用户名已存在！";
+                            this.usernameErrDisplay=true;
+                        }
+                        else if(response.data.err_msg=="usernameEmpty"){
+                            usernameErr.innerText="用户名不能为空！";
+                            this.usernameErrDisplay=true;
+                        }
+                        else if(response.data.err_msg=="passwordEmpty"){
+                            passwordErr.innerText="密码不能为空！";
+                            this.passwordErrDisplay=true;
+                        }
+                        else if(response.data.err_msg=="checkCodeError"){
+                            checkCodeErr.innerText="验证码错误！";
+                            this.checkCodeErrDisplay=true;
+
+                        }
+                        this.changeCheckCode();
+
+
+
+                    }
+                ).catch(error=>{
+                    console.error(error);
+                    alert('发生错误，请稍后再试');
+                })
+            },
+            changeCheckCode(){
+                document.getElementById("checkCodeImg").src="checkCodeServlet?id="+new Date().getMilliseconds();
+            }
+        },
+    })
+</script>
+</body>
+</html>

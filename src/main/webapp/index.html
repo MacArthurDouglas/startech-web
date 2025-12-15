@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="./imgs/favicon.ico">
+    <title>star-tech Blogger</title>
+    <!-- 引入 Element UI 样式 -->
+    <link rel="stylesheet" href="./element-ui/lib/theme-chalk/index.css">
+    <style>
+        .el-row {
+            margin-bottom: 20px;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        .el-col {
+            /*border-radius: 50px;*/
+            margin-right: 50px;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <!-- 使用 Element UI 的 Container 组件作为外部布局 -->
+    <el-container>
+        <el-header>
+            <h1 style="color: black; text-align: center;">欢迎您！{{username}}</h1>
+        </el-header>
+        <el-main>
+            <!-- 使用 Card 来美化整体内容 -->
+            <el-card>
+                <div class="content">
+                    <el-row>
+                        <el-col :span="12">
+                            <h2>用户名：{{username}}</h2>
+                        </el-col>
+                    </el-row>
+                    <el-divider></el-divider>
+                    <el-row>
+                        <el-col>
+                            <el-button type="primary" size="medium" @click="goToAbout">关于作者</el-button>
+                        </el-col>
+                    </el-row>
+
+
+                    <el-divider></el-divider>
+                    <el-row gutter="30">
+
+                        <el-col :span="1">
+                            <el-button type="primary" size="medium" @click="goToChineseChess">中国象棋</el-button>
+                        </el-col>
+                        <el-col :span="1" style="margin-right: 20px">
+                            <el-button type="primary" size="medium" @click="goToLeiDian">雷电</el-button>
+                        </el-col>
+                        <el-col :span="1">
+                            <el-button type="primary" size="medium" @click="goToRebirth">重生</el-button>
+                        </el-col>
+                    </el-row>
+
+                    <el-divider></el-divider>
+<!--                    <el-row>-->
+<!--                        <el-col :span="24" style="text-align: center;">-->
+<!--                            <img src="./LeiDian/BigIcon.jpg" height="20%" width="20%" alt="图片加载失败！">-->
+<!--                        </el-col>-->
+<!--                    </el-row>-->
+                    <h2>网页正在施工中。</h2>
+                </div>
+            </el-card>
+        </el-main>
+    </el-container>
+</div>
+
+<script src="./js/vue.js"></script>
+<script src="./element-ui/lib/index.js"></script>
+<script src="js/axios-0.18.0.js"></script>
+<script src="js/GetSession.js"></script>
+<script>
+    new Vue({
+        el:"#app",
+        data(){
+            return {
+                username: "undefined",
+            }
+        },
+        mounted(){
+            getSession("username").then(username => {
+                this.username = username;
+            });
+        },
+        methods: {
+            goToAbout() {
+                window.location.href = './author.html';
+            },
+            goToChineseChess() {
+                window.location.href = './games/ChineseChess/index.html';
+            },
+            goToLeiDian() {
+                window.location.href = './games/LeiDian/1.0/index.html';
+            },
+            goToRebirth() {
+                window.location.href = './games/Rebirth/0.2WebGL/index.html';
+            }
+        }
+    })
+</script>
+</body>
+</html>
